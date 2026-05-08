@@ -2,6 +2,17 @@ import telebot
 import yt_dlp
 import os
 import time
+import threading
+import http.server
+import socketserver
+
+def run_server():
+    port = int(os.environ.get("PORT", 8080))
+    handler = http.server.SimpleHTTPRequestHandler
+    with socketserver.TCPServer(("", port), handler) as httpd:
+        httpd.serve_forever()
+
+threading.Thread(target=run_server, daemon=True).start()
 
 TOKEN = '8729338125:AAERrhNtgVaQHFLPxsmSZtNvvB2fo5EpuNg'
 bot = telebot.TeleBot(TOKEN)
