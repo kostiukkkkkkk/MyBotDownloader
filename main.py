@@ -65,7 +65,8 @@ def start(message):
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     btn_stats = types.KeyboardButton("📊 /stats")
     btn_clear = types.KeyboardButton("🗑 /clear")
-    markup.add(btn_stats, btn_clear)
+    btn_start = types.KeyboardButton("🏠/start")
+    markup.add(btn_start, btn_stats, btn_clear)
 
     bot.send_message(message.chat.id,
                      "💰 **Бот-баланс готовий!**\n\n"
